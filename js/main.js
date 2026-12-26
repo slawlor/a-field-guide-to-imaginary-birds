@@ -193,6 +193,8 @@
     $('fact-seed').textContent = sp.code;
     drawPortrait(sp);
     updateSketchButton();
+    // always open at the portrait, even if the last card was scrolled down
+    $('bird-card').scrollTop = 0;
     $('bird-card').classList.add('open');
     if (sing) scene.makeSing(agent, true);
   }

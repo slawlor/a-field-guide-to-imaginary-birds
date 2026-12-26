@@ -114,7 +114,11 @@ body {
   position: absolute; right: 18px; top: 76px; z-index: 7;
   width: min(348px, calc(100vw - 36px));
   max-height: calc(100vh - 170px);
+  max-height: calc(100dvh - 170px);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   background:
     radial-gradient(ellipse at 20% 0%, rgba(201,134,43,0.10), transparent 55%),
     linear-gradient(165deg, #faf5e6, var(--paper) 55%, var(--paper-deep));
@@ -136,7 +140,11 @@ body {
 }
 #card-close:hover, #journal-close:hover { color: var(--ink); }
 #portrait {
-  display: block; width: 100%; height: 172px; object-fit: cover; object-position: center 60%;
+  /* The portrait canvas is drawn at 360x300; keep that 6:5 ratio so the
+     whole bird is always visible. (A fixed height + object-fit: cover
+     cropped the bird, and no amount of card scrolling could reveal it.) */
+  display: block; width: 100%; height: auto; aspect-ratio: 6 / 5;
+  max-height: 40vh; max-height: 40dvh; object-fit: contain;
   border-radius: 4px;
   background: radial-gradient(ellipse at 50% 78%, rgba(120,150,110,0.35), rgba(120,150,110,0.05) 70%);
 }
@@ -189,6 +197,9 @@ body {
 #entry.gone { opacity: 0; pointer-events: none; }
 .entry-card {
   max-width: 560px; text-align: center;
+  max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px);
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain; touch-action: pan-y;
   background:
     radial-gradient(ellipse at 50% 0%, rgba(201,134,43,0.12), transparent 60%),
     linear-gradient(165deg, #faf5e6, var(--paper) 55%, var(--paper-deep));
@@ -218,8 +229,12 @@ body {
 #journal[hidden] { display: none; }
 .journal-card {
   position: relative;
-  width: min(920px, 100%); max-height: calc(100vh - 48px);
+  width: min(920px, 100%);
+  max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   background:
     repeating-linear-gradient(transparent, transparent 31px, rgba(120,130,110,0.13) 32px),
     linear-gradient(165deg, #faf5e6, var(--paper) 55%, var(--paper-deep));
@@ -281,10 +296,14 @@ body {
   #bird-card {
     right: 12px; left: 12px; width: auto;
     top: auto; bottom: 118px;
-    max-height: 47vh;
+    /* tall enough to show the full portrait plus the name; the rest scrolls */
+    max-height: min(64vh, calc(100vh - 150px));
+    max-height: min(64dvh, calc(100dvh - 150px));
     padding: 12px 16px 14px;
   }
-  #portrait { height: 136px; object-position: center 82%; }
+  #portrait { max-height: 36vh; max-height: 36dvh; }
+  #journal { padding: 10px; }
+  .journal-card { max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
   #title-plate h1 { font-size: 1.35rem; }
   .plate-sub { font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #controls { bottom: auto; top: 104px; right: 12px; }
