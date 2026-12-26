@@ -10,34 +10,46 @@
       sky: ['#f9dcb0', '#f4b183', '#d98a94', '#8d7aa8'], sun: [0.72, 0.34], sunColour: '#fff3d6',
       far: '#b08ca8', mid: '#7a7588', ground: '#3e5a52', water: '#7d8fa8', waterHi: '#f7c98b',
       particle: 'mist', perchKind: 'reed',
-      perches: [[0.16, 0.62, 1.0], [0.30, 0.55, 0.9], [0.46, 0.66, 1.1], [0.62, 0.52, 0.85], [0.76, 0.63, 1.0], [0.88, 0.56, 0.8], [0.38, 0.76, 1.15]],
+      perches: [[0.16, 0.62, 1.0], [0.30, 0.55, 0.9], [0.46, 0.66, 1.1], [0.62, 0.52, 0.85], [0.76, 0.63, 1.0], [0.88, 0.56, 0.8], [0.38, 0.76, 1.15], [0.68, 0.80, 1.05]],
     },
     pine: {
       sky: ['#cfe3c0', '#9db98a', '#5d7d5a', '#33513c'], sun: [0.24, 0.16], sunColour: '#fff8dc',
       far: '#4a6b4e', mid: '#33513c', ground: '#243d2a', water: null, waterHi: null,
       particle: 'pollen', perchKind: 'branch',
-      perches: [[0.14, 0.48, 0.95], [0.30, 0.62, 1.05], [0.47, 0.44, 0.85], [0.61, 0.60, 1.1], [0.76, 0.46, 0.9], [0.88, 0.64, 1.0], [0.40, 0.78, 1.15]],
+      perches: [[0.14, 0.48, 0.95], [0.30, 0.62, 1.05], [0.47, 0.44, 0.85], [0.61, 0.60, 1.1], [0.76, 0.46, 0.9], [0.88, 0.64, 1.0], [0.40, 0.78, 1.15], [0.66, 0.82, 1.05]],
     },
     alpine: {
       sky: ['#bfe3f2', '#8ec8e8', '#6aa8d8', '#4a7fb8'], sun: [0.82, 0.14], sunColour: '#ffffff',
       far: '#7d94b8', mid: '#5d7d6a', ground: '#6a9e5a', water: null, waterHi: null,
       particle: 'petals', perchKind: 'shrub',
-      perches: [[0.15, 0.66, 1.0], [0.31, 0.58, 0.9], [0.47, 0.70, 1.1], [0.63, 0.56, 0.85], [0.77, 0.67, 1.0], [0.89, 0.60, 0.8], [0.55, 0.80, 1.15]],
+      perches: [[0.15, 0.66, 1.0], [0.31, 0.58, 0.9], [0.47, 0.70, 1.1], [0.63, 0.56, 0.85], [0.77, 0.67, 1.0], [0.89, 0.60, 0.8], [0.55, 0.80, 1.15], [0.24, 0.84, 1.05]],
     },
     shore: {
       sky: ['#f2b8a0', '#e88a7d', '#b86a8a', '#5d5a8e'], sun: [0.30, 0.40], sunColour: '#ffe9c9',
       far: '#7d6a9e', mid: '#5d6a8e', ground: '#e3c9a3', water: '#6a8aa8', waterHi: '#f2b8a0',
       particle: 'spray', perchKind: 'post',
-      perches: [[0.15, 0.60, 1.0], [0.30, 0.70, 1.05], [0.46, 0.56, 0.85], [0.62, 0.68, 1.1], [0.77, 0.58, 0.9], [0.88, 0.72, 1.0], [0.38, 0.82, 1.15]],
+      perches: [[0.15, 0.60, 1.0], [0.30, 0.70, 1.05], [0.46, 0.56, 0.85], [0.62, 0.68, 1.1], [0.77, 0.58, 0.9], [0.88, 0.72, 1.0], [0.38, 0.82, 1.15], [0.60, 0.86, 1.05]],
     },
     night: {
       sky: ['#1d2440', '#232c52', '#2e3866', '#1a2038'], sun: [0.80, 0.16], sunColour: '#f4ecd8',
       far: '#232c47', mid: '#1c2740', ground: '#16213a', water: null, waterHi: null,
       particle: 'fireflies', perchKind: 'branch',
-      perches: [[0.15, 0.52, 0.95], [0.31, 0.64, 1.05], [0.47, 0.48, 0.85], [0.62, 0.62, 1.1], [0.77, 0.50, 0.9], [0.89, 0.66, 1.0], [0.42, 0.79, 1.15]],
+      perches: [[0.15, 0.52, 0.95], [0.31, 0.64, 1.05], [0.47, 0.48, 0.85], [0.62, 0.62, 1.1], [0.77, 0.50, 0.9], [0.89, 0.66, 1.0], [0.42, 0.79, 1.15], [0.70, 0.84, 1.05]],
     },
   };
   IB.HABITAT_ART = HABITAT_ART;
+
+  const BACKDROPS = {};
+  for (const h of Object.keys(HABITAT_ART)) {
+    const img = new Image();
+    img.src = `assets/bg-${h}.webp`;
+    BACKDROPS[h] = img;
+  }
+  const SEASON_GRADE = {
+    spring: 'rgba(190,230,170,0.10)', summer: 'rgba(255,240,190,0.06)',
+    autumn: 'rgba(232,140,60,0.16)', winter: 'rgba(190,215,245,0.20)',
+  };
+  const SEASON_PARTICLES = { spring: 'blossom', summer: null, autumn: 'leaves', winter: 'snow' };
 
   const TIME_TINTS = {
     dawn: 'rgba(247,160,90,0.10)', day: 'rgba(255,255,240,0.00)',
@@ -63,6 +75,13 @@
       this.lastT = 0;
       this.elapsed = 0;
       this.chorusUntil = 0;
+      this.season = 'spring';
+      this.pendingAnswers = [];
+      this.visitorTimer = 50 + Math.random() * 50;
+      this.nest = { perch: null, stage: 0, timer: 14 };
+      for (const img of Object.values(BACKDROPS)) {
+        img.onload = () => this.renderBackdrop();
+      }
       this.w = 0; this.h = 0; this.dpr = 1;
       this.bg = document.createElement('canvas');
       this.fg = document.createElement('canvas');
@@ -73,16 +92,27 @@
       this.seed = seed;
       const art = HABITAT_ART[habitat];
       const rng = new IB.RNG('scene:' + seed + ':' + habitat);
-      const perchOrder = rng.shuffle(art.perches.map((_, i) => i));
-      this.agents = speciesList.map((sp, i) => ({
-        sp, perch: perchOrder[i % perchOrder.length],
+      // biggest birds get the sturdiest (largest-scale) perches, mites the twigs
+      const perchOrder = rng.shuffle(art.perches.map((_, i) => i))
+        .sort((a, b) => (art.perches[b][2] || 1) - (art.perches[a][2] || 1));
+      const bySize = speciesList.map((entry, i) => i)
+        .sort((a, b) => (speciesList[b].sp || speciesList[b]).sizeCm - (speciesList[a].sp || speciesList[a]).sizeCm);
+      const perchFor = {};
+      bySize.forEach((entryIdx, rank) => { perchFor[entryIdx] = perchOrder[rank % perchOrder.length]; });
+      this.agents = speciesList.map((entry, i) => ({
+        sp: entry.sp || entry, mate: !!entry.mate,
+        perch: perchFor[i],
         x: 0, y: 0, facing: rng.chance(0.5) ? 1 : -1,
         state: 'idle', stateT: rng.range(0.5, 3), phase: rng.range(0, 10),
         headTilt: 0, headTarget: 0, tailBob: 0, sing: 0, wing: 0, hopY: 0,
         from: null, to: null, moveT: 0, blinkT: rng.range(1, 5), blink: 0,
         crest: 0, scaleJitter: rng.range(0.92, 1.08),
       }));
-      this.notes = []; this.flyers = [];
+      this.notes = []; this.flyers = []; this.pendingAnswers = [];
+      this.visitorTimer = 45 + Math.random() * 55;
+      const occupied = new Set(this.agents.map(a => a.perch));
+      const free = art.perches.map((_, i) => i).filter(i => !occupied.has(i));
+      this.nest = { perch: free.length ? free[0] : null, stage: 0, timer: 12 + Math.random() * 10 };
       this.initParticles();
       this.renderBackdrop();
     }
@@ -110,7 +140,7 @@
         this.particles.push({
           x: rng.f(), y: rng.f(), r: rng.range(0.8, 2.6),
           vx: rng.range(-0.006, 0.006), vy: rng.range(-0.004, 0.004),
-          ph: rng.range(0, Math.PI * 2), kind: art.particle,
+          ph: rng.range(0, Math.PI * 2), kind: SEASON_PARTICLES[this.season] || art.particle,
         });
       }
     }
@@ -128,6 +158,19 @@
       art.sky.forEach((c, i) => sky.addColorStop(i / (art.sky.length - 1), c));
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, H);
+      const painting = BACKDROPS[this.habitat];
+      if (painting && painting.complete && painting.naturalWidth) {
+        // painterly backdrop, cover-fit; procedural layers below are skipped
+        const scale = Math.max(W / painting.naturalWidth, H / painting.naturalHeight);
+        const dw = painting.naturalWidth * scale, dh = painting.naturalHeight * scale;
+        ctx.drawImage(painting, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        for (const [px, py] of art.perches) this.paintPerch(ctx, rng, px * W, py * H, art.perchKind);
+        const fg = this.fg.getContext('2d');
+        fg.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+        fg.clearRect(0, 0, W, H);
+        this.paintForeground(fg, rng, W, H);
+        return;
+      }
       // stars (night habitat always; others faint)
       if (this.habitat === 'night') {
         for (let i = 0; i < 190; i++) {
@@ -344,17 +387,20 @@
       ctx.save();
       ctx.lineCap = 'round';
       if (kind === 'reed') {
-        ctx.strokeStyle = '#55755c';
-        ctx.lineWidth = 5;
+        // the stem the bird stands on, bending under its weight
+        ctx.strokeStyle = '#4a6b52';
+        ctx.lineWidth = 5.5;
         ctx.beginPath();
-        ctx.moveTo(x - 64, y + 7);
-        ctx.quadraticCurveTo(x, y - 3, x + 64, y + 5);
+        ctx.moveTo(x - 6, this.h);
+        ctx.quadraticCurveTo(x - 16, (y + this.h) / 2, x - 34, y + 6);
+        ctx.quadraticCurveTo(x - 12, y - 4, x + 30, y + 2);
         ctx.stroke();
-        ctx.strokeStyle = 'rgba(140,175,130,0.8)';
+        ctx.strokeStyle = 'rgba(160,195,145,0.85)';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(x - 64, y + 5);
-        ctx.quadraticCurveTo(x, y - 5, x + 64, y + 3);
+        ctx.moveTo(x - 8, this.h);
+        ctx.quadraticCurveTo(x - 18, (y + this.h) / 2, x - 36, y + 4);
+        ctx.quadraticCurveTo(x - 12, y - 6, x + 28, y);
         ctx.stroke();
         for (let i = -2; i <= 2; i++) {
           const rx = x + i * 9 + rng.range(-3, 3);
@@ -383,99 +429,185 @@
           ctx.stroke();
         }
       } else if (kind === 'branch') {
+        const k = Math.max(0.52, Math.min(1.12, Math.min(this.w, this.h) / 850));
+        ctx.translate(x, y); ctx.scale(k, k); ctx.translate(-x, -y);
         const dir = x < this.w / 2 ? 1 : -1;
-        // trunk the branch grows from
-        ctx.fillStyle = this.habitat === 'night' ? '#10182c' : '#3d2f22';
-        const trunkX = x - dir * 138;
+        const night = this.habitat === 'night';
+        const bark = night ? '#16203a' : '#4a3826';
+        const barkLight = night ? 'rgba(90,120,180,0.35)' : 'rgba(150,115,80,0.55)';
+        // main branch: tapered, sweeping in from the lower side, tip past the bird
+        const x0 = x - dir * 210, y0 = y + 150;
+        const x1 = x + dir * 96, y1 = y - 14;
+        const cxp = x - dir * 60, cyp = y + 26;
+        const w0 = 17, w1 = 4.5;
+        ctx.fillStyle = bark;
         ctx.beginPath();
-        ctx.moveTo(trunkX - 17, this.h);
-        ctx.quadraticCurveTo(trunkX - 8, y + 90, trunkX - 5, y + 24);
-        ctx.lineTo(trunkX + 9, y + 28);
-        ctx.quadraticCurveTo(trunkX + 10, y + 130, trunkX + 19, this.h);
+        ctx.moveTo(x0, y0 - w0);
+        ctx.quadraticCurveTo(cxp, cyp - w0 * 0.55, x1, y1 - w1);
+        ctx.quadraticCurveTo(x1 + dir * 14, y1, x1, y1 + w1);
+        ctx.quadraticCurveTo(cxp, cyp + w0 * 0.62, x0, y0 + w0);
+        ctx.quadraticCurveTo(x0 - dir * 26, y0, x0, y0 - w0);
         ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = 'rgba(20,14,8,0.35)';
-        ctx.lineWidth = 2;
-        for (let i = 0; i < 3; i++) {
+        // bark ridges + top highlight
+        ctx.strokeStyle = barkLight;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(x0 + dir * 8, y0 - w0 * 0.55);
+        ctx.quadraticCurveTo(cxp, cyp - w0 * 0.42, x1 - dir * 6, y1 - w1 * 0.6);
+        ctx.stroke();
+        ctx.strokeStyle = night ? 'rgba(0,0,0,0.35)' : 'rgba(30,20,12,0.4)';
+        for (let i = 0; i < 4; i++) {
+          const t = 0.18 + i * 0.2;
+          const bx = x0 + (x1 - x0) * t, by = y0 + (y1 - y0) * t + Math.sin(t * 3) * 6;
           ctx.beginPath();
-          ctx.moveTo(trunkX - 8 + i * 7, this.h);
-          ctx.quadraticCurveTo(trunkX - 4 + i * 6, y + 110, trunkX - 2 + i * 5, y + 34);
+          ctx.moveTo(bx, by - 3);
+          ctx.quadraticCurveTo(bx + dir * 26, by - 5, bx + dir * 52, by - 2);
           ctx.stroke();
         }
-        ctx.strokeStyle = this.habitat === 'night' ? '#141d33' : '#4a3a2c';
-        ctx.lineWidth = 9;
-        ctx.beginPath();
-        ctx.moveTo(x - dir * 130, y + 34);
-        ctx.quadraticCurveTo(x - dir * 40, y + 8, x + dir * 52, y - 2);
-        ctx.stroke();
-        ctx.lineWidth = 4.5;
-        ctx.beginPath();
-        ctx.moveTo(x - dir * 30, y + 12);
-        ctx.quadraticCurveTo(x + dir * 6, y - 22, x + dir * 34, y - 40);
-        ctx.stroke();
-        // leaves / needles
-        const leafCol = this.habitat === 'night' ? 'rgba(38,54,84,0.9)' : 'rgba(70,110,70,0.9)';
-        ctx.fillStyle = leafCol;
-        for (let i = 0; i < 16; i++) {
-          const lx = x + rng.range(-90, 60) * dir, ly = y + rng.range(-34, 16);
+        // twigs with leaf clusters
+        const leafCols = night
+          ? ['rgba(44,62,98,0.92)', 'rgba(58,80,120,0.9)', 'rgba(36,52,84,0.92)']
+          : ['rgba(74,116,72,0.92)', 'rgba(96,138,84,0.9)', 'rgba(58,96,62,0.92)'];
+        const twigs = [
+          [x - dir * 96, y + 62, x - dir * 150, y - 6],
+          [x - dir * 26, y + 16, x - dir * 52, y - 52],
+          [x + dir * 58, y - 6, x + dir * 104, y - 44],
+          [x + dir * 88, y - 12, x + dir * 128, y + 18],
+        ];
+        for (const [tx0, ty0, tx1, ty1] of twigs) {
+          ctx.strokeStyle = bark;
+          ctx.lineWidth = 4;
           ctx.beginPath();
-          ctx.ellipse(lx, ly, rng.range(7, 15), rng.range(3.5, 6), rng.range(0, 3), 0, Math.PI * 2);
+          ctx.moveTo(tx0, ty0);
+          ctx.quadraticCurveTo((tx0 + tx1) / 2, (ty0 + ty1) / 2 - 8, tx1, ty1);
+          ctx.stroke();
+          for (let i = 0; i < 13; i++) {
+            const lx = tx1 + rng.range(-34, 34), ly = ty1 + rng.range(-22, 22);
+            ctx.fillStyle = leafCols[i % 3];
+            ctx.beginPath();
+            ctx.ellipse(lx, ly, rng.range(8, 16), rng.range(4, 7), rng.range(0, 3), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        // a few leaves along the branch itself
+        for (let i = 0; i < 10; i++) {
+          const t = rng.range(0.05, 0.95);
+          const lx = x0 + (x1 - x0) * t + rng.range(-14, 14);
+          const ly = y0 + (y1 - y0) * t + rng.range(-16, 10);
+          ctx.fillStyle = leafCols[i % 3];
+          ctx.beginPath();
+          ctx.ellipse(lx, ly, rng.range(7, 13), rng.range(3.5, 6), rng.range(0, 3), 0, Math.PI * 2);
           ctx.fill();
         }
       } else if (kind === 'shrub') {
-        // rocky outcrop the shrub grows from, down to the meadow
-        ctx.fillStyle = '#7d8a96';
+        // a grassy rocky knoll: wide, textured, dissolving into the meadow
+        const grad = ctx.createLinearGradient(0, y, 0, this.h);
+        grad.addColorStop(0, '#8a97a3');
+        grad.addColorStop(0.28, 'rgba(119,133,143,0.55)');
+        grad.addColorStop(1, 'rgba(119,133,143,0)');
+        ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.moveTo(x - 34, this.h);
-        ctx.quadraticCurveTo(x - 30, y + 40, x - 16, y + 16);
-        ctx.lineTo(x + 20, y + 14);
-        ctx.quadraticCurveTo(x + 34, y + 60, x + 38, this.h);
+        ctx.moveTo(x - 150, this.h);
+        ctx.quadraticCurveTo(x - 96, y + 60, x - 38, y + 20);
+        ctx.quadraticCurveTo(x, y + 6, x + 38, y + 18);
+        ctx.quadraticCurveTo(x + 100, y + 64, x + 154, this.h);
         ctx.closePath(); ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,0.20)';
+        // rock facets + cracks
+        ctx.fillStyle = 'rgba(255,255,255,0.16)';
         ctx.beginPath();
-        ctx.moveTo(x - 16, y + 16); ctx.lineTo(x + 2, y + 14); ctx.lineTo(x - 6, this.h); ctx.lineTo(x - 26, this.h);
+        ctx.moveTo(x - 34, y + 20); ctx.lineTo(x - 2, y + 12); ctx.lineTo(x - 14, y + 120); ctx.lineTo(x - 52, y + 110);
         ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#4a7d4e';
-        for (let i = 0; i < 12; i++) {
+        ctx.strokeStyle = 'rgba(52,64,74,0.45)';
+        ctx.lineWidth = 1.8;
+        for (let i = 0; i < 5; i++) {
+          const rx = x + rng.range(-46, 46);
           ctx.beginPath();
-          ctx.ellipse(x + rng.range(-38, 38), y + rng.range(2, 30), rng.range(16, 30), rng.range(10, 18), 0, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.fillStyle = 'rgba(255,255,255,0.85)';
-        for (let i = 0; i < 9; i++) {
-          ctx.beginPath();
-          ctx.arc(x + rng.range(-36, 36), y + rng.range(-2, 22), rng.range(1.6, 3), 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.strokeStyle = '#5a4632';
-        ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.moveTo(x - 30, y + 3); ctx.quadraticCurveTo(x, y - 3, x + 30, y + 2); ctx.stroke();
-      } else if (kind === 'post') {
-        ctx.fillStyle = '#7a6248';
-        ctx.fillRect(x - 6, y, 12, this.h - y);
-        ctx.fillStyle = '#8f7455';
-        ctx.fillRect(x - 6, y, 5, this.h - y);
-        ctx.strokeStyle = 'rgba(60,45,30,0.55)';
-        ctx.lineWidth = 1.4;
-        for (let i = 0; i < 4; i++) {
-          ctx.beginPath();
-          ctx.moveTo(x - 4 + i * 3, y + 8);
-          ctx.lineTo(x - 4 + i * 3 + rng.range(-2, 2), this.h);
+          ctx.moveTo(rx, y + rng.range(24, 50));
+          ctx.quadraticCurveTo(rx + rng.range(-10, 10), y + rng.range(80, 130), rx + rng.range(-16, 16), y + rng.range(150, 230));
           ctx.stroke();
         }
-        ctx.fillStyle = '#6b543d';
-        ctx.beginPath(); ctx.ellipse(x, y + 1, 9, 3.4, 0, 0, Math.PI * 2); ctx.fill();
-        // rope
-        ctx.strokeStyle = 'rgba(120,100,75,0.8)';
+        // grass + shrub cushion on top, layered greens
+        const greens = ['#4a7d4e', '#5d945f', '#3e6e45', '#71a86b'];
+        for (let i = 0; i < 26; i++) {
+          ctx.fillStyle = greens[i % 4];
+          ctx.beginPath();
+          ctx.ellipse(x + rng.range(-52, 52), y + rng.range(0, 30), rng.range(13, 27), rng.range(8, 15), rng.range(0, 3), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // grass blades spilling down the sides
+        ctx.strokeStyle = 'rgba(93,148,95,0.85)';
+        ctx.lineWidth = 2.2;
+        for (let i = 0; i < 22; i++) {
+          const gx = x + rng.range(-58, 58), gy = y + rng.range(14, 44);
+          ctx.beginPath();
+          ctx.moveTo(gx, gy);
+          ctx.quadraticCurveTo(gx + rng.range(-8, 8), gy + 22, gx + rng.range(-18, 18), gy + rng.range(34, 58));
+          ctx.stroke();
+        }
+        // alpine flowers
+        const flowerCols = ['rgba(255,255,255,0.92)', 'rgba(247,213,84,0.92)', 'rgba(232,140,180,0.92)', 'rgba(160,140,230,0.92)'];
+        for (let i = 0; i < 16; i++) {
+          ctx.fillStyle = flowerCols[i % 4];
+          ctx.beginPath();
+          ctx.arc(x + rng.range(-50, 50), y + rng.range(-4, 30), rng.range(1.8, 3.4), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // the twig the bird stands on
+        ctx.strokeStyle = '#5a4632';
+        ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.moveTo(x - 34, y + 4); ctx.quadraticCurveTo(x, y - 4, x + 34, y + 3); ctx.stroke();
+      } else if (kind === 'post') {
+        const grad = ctx.createLinearGradient(0, y, 0, this.h);
+        grad.addColorStop(0, '#7d6549');
+        grad.addColorStop(0.55, '#6e5940');
+        grad.addColorStop(1, 'rgba(110,89,64,0.25)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(x - 11, y + 2);
+        ctx.lineTo(x + 11, y + 2);
+        ctx.lineTo(x + 9, this.h);
+        ctx.lineTo(x - 9, this.h);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(255,230,200,0.28)';
+        ctx.fillRect(x - 11, y + 2, 6, this.h - y);
+        ctx.strokeStyle = 'rgba(52,38,24,0.55)';
+        ctx.lineWidth = 1.6;
+        for (let i = 0; i < 5; i++) {
+          ctx.beginPath();
+          ctx.moveTo(x - 8 + i * 4, y + 10);
+          ctx.quadraticCurveTo(x - 8 + i * 4 + rng.range(-3, 3), (y + this.h) / 2, x - 7 + i * 3.6, this.h);
+          ctx.stroke();
+        }
+        // sawn top with growth rings
+        ctx.fillStyle = '#97795a';
+        ctx.beginPath(); ctx.ellipse(x, y + 1, 12, 4.4, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(90,66,44,0.7)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.ellipse(x, y + 1, 7.5, 2.7, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(x, y + 1, 3.6, 1.3, 0, 0, Math.PI * 2); ctx.stroke();
+        // rope wrap + hanging loop
+        ctx.strokeStyle = 'rgba(146,122,90,0.95)';
+        ctx.lineWidth = 4;
+        for (let i = 0; i < 3; i++) {
+          ctx.beginPath();
+          ctx.moveTo(x - 11, y + 30 + i * 6);
+          ctx.quadraticCurveTo(x, y + 38 + i * 6, x + 11, y + 30 + i * 6);
+          ctx.stroke();
+        }
         ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.moveTo(x - 6, y + 26);
-        ctx.quadraticCurveTo(x, y + 34, x + 6, y + 26);
+        ctx.moveTo(x + 10, y + 40);
+        ctx.quadraticCurveTo(x + 30, y + 74, x + 14, y + 104);
         ctx.stroke();
+        // waterline ripple
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.ellipse(x, Math.min(this.h - 8, y + 190), 30, 5, 0, 0, Math.PI * 2); ctx.stroke();
       }
       ctx.restore();
     }
     paintForeground(ctx, rng, W, H) {
-      const dark = { marsh: 'rgba(38,58,50,0.92)', pine: 'rgba(22,38,26,0.94)', alpine: 'rgba(52,92,52,0.9)', shore: 'rgba(90,74,58,0.9)', night: 'rgba(12,18,36,0.95)' }[this.habitat];
+      const dark = { marsh: 'rgba(38,58,50,0.78)', pine: 'rgba(22,38,26,0.66)', alpine: 'rgba(52,92,52,0.62)', shore: 'rgba(90,74,58,0.72)', night: 'rgba(12,18,36,0.72)' }[this.habitat];
       ctx.fillStyle = dark;
       ctx.strokeStyle = dark;
       ctx.lineCap = 'round';
@@ -483,7 +615,8 @@
       for (const side of [0, 1]) {
         for (let i = 0; i < 26; i++) {
           const x = side ? W - rng.f() * W * 0.16 : rng.f() * W * 0.16;
-          const hgt = H * rng.range(0.10, 0.30);
+          const tall = (this.habitat === 'marsh' || this.habitat === 'shore');
+          const hgt = H * (tall ? rng.range(0.10, 0.30) : rng.range(0.05, 0.16));
           ctx.lineWidth = rng.range(2.5, 5);
           ctx.beginPath();
           ctx.moveTo(x, H + 4);
@@ -517,8 +650,10 @@
       return { x: px * this.w, y: py * this.h, scale: ps };
     }
     birdSize(agent) {
-      const base = Math.min(this.w, this.h) * 0.128;
-      const sizeFactor = Math.max(0.74, Math.min(1.30, agent.sp.sizeCm / 17));
+      // real scale contrast, gently compressed so a 5 cm mite and a 150 cm
+      // emberwing can share a scene: ~5x between extremes
+      const base = Math.min(this.w, this.h) * 0.12;
+      const sizeFactor = Math.max(0.42, Math.min(2.05, Math.pow((agent.sp.sizeCm || 18) / 18, 0.58)));
       return base * sizeFactor * agent.scaleJitter * (agent.perchScale || 1);
     }
     startChorus(seconds) {
@@ -527,11 +662,20 @@
         if (a.state === 'idle') { a.state = 'sing'; a.stateT = 0.2 + Math.random() * 2.4; a.chorusSing = true; }
       }
     }
-    makeSing(agent, audible) {
+    makeSing(agent, audible, opts) {
       agent.state = 'sing';
       agent.stateT = 2.6;
       agent.audible = !!audible;
-      if (this.opts.onSing) this.opts.onSing(agent, audible);
+      if (this.opts.onSing) this.opts.onSing(agent, audible, opts || {});
+      // duet: a mate answers the phrase
+      if (!(opts && opts.answer)) {
+        const mate = this.agents.find(o => o !== agent && o.sp.code === agent.sp.code && o.state !== 'flutter');
+        if (mate && Math.random() < 0.85) {
+          this.pendingAnswers.push({ agent: mate, t: 1.15 + Math.random() * 0.9, audible });
+          mate.facing = mate.x < agent.x ? 1 : -1;
+          agent.facing = agent.x < mate.x ? 1 : -1;
+        }
+      }
       for (let i = 0; i < 5; i++) {
         this.notes.push({
           x: agent.x + agent.facing * this.birdSize(agent) * 0.55,
@@ -543,12 +687,13 @@
       }
     }
     updateAgent(a, dt) {
-      a.phase += dt;
-      a.stateT -= dt;
-      a.blinkT -= dt;
+      const tempo = Math.max(0.45, Math.min(1.9, a.sp.tempo || 1));
+      a.phase += dt * (0.55 + tempo * 0.55);
+      a.stateT -= dt * (a.state === 'flutter' || a.state === 'arrive' || a.state === 'depart' ? 1 : Math.max(0.55, Math.min(1.6, tempo)));
+      a.blinkT -= dt * tempo;
       if (a.blinkT < 0) { a.blinkT = 1.6 + Math.random() * 4; a.blink = 1; }
-      a.blink = Math.max(0, a.blink - dt * 7);
-      a.headTilt += (a.headTarget - a.headTilt) * Math.min(1, dt * 7);
+      a.blink = Math.max(0, a.blink - dt * 7 * tempo);
+      a.headTilt += (a.headTarget - a.headTilt) * Math.min(1, dt * 7 * tempo);
       a.tailBob = Math.sin(a.phase * 2.2) * 0.4 + (a.state === 'sing' ? Math.sin(a.phase * 9) * 0.5 : 0);
       a.crest += (((a.state === 'sing' || this.selectedCode === a.sp.code) ? 1 : 0.25) - a.crest) * dt * 3;
 
@@ -559,14 +704,14 @@
         case 'idle': {
           a.x = pos.x; a.y = pos.y; a.wing = Math.max(0, a.wing - dt * 6);
           a.sing = Math.max(0, a.sing - dt * 5); a.hopY = 0;
-          if (Math.random() < dt * 0.35) a.headTarget = (Math.random() - 0.5) * 0.85;
+          if (Math.random() < dt * 0.35 * tempo) a.headTarget = (Math.random() - 0.5) * (a.sp.sizeCm < 10 ? 1.15 : 0.85);
           if (a.stateT <= 0) {
             const inChorus = this.elapsed < this.chorusUntil;
             const roll = Math.random();
             if (inChorus && roll < 0.62) this.makeSing(a, true);
             else if (roll < 0.16) this.makeSing(a, Math.random() < 0.4);
             else if (roll < 0.38) { a.state = 'preen'; a.stateT = 1.6 + Math.random() * 1.8; }
-            else if (roll < 0.52 && !this.reducedMotion) { a.state = 'hop'; a.stateT = 0.42; a.hopDir = Math.random() < 0.5 ? -1 : 1; }
+            else if (roll < 0.52 && !this.reducedMotion) { a.state = 'hop'; a.hopDur = 0.42 / Math.max(0.6, tempo); a.stateT = a.hopDur; a.hopDir = Math.random() < 0.5 ? -1 : 1; }
             else if (roll < 0.66 && !this.reducedMotion) this.startFlutter(a);
             else { a.stateT = 1.2 + Math.random() * 3.2; if (Math.random() < 0.4) a.facing *= -1; }
           }
@@ -580,7 +725,7 @@
           break;
         }
         case 'hop': {
-          const t = 1 - Math.max(0, a.stateT) / 0.42;
+          const t = 1 - Math.max(0, a.stateT) / (a.hopDur || 0.42);
           a.hopY = Math.sin(t * Math.PI) * this.birdSize(a) * 0.16;
           a.x = pos.x + a.hopDir * Math.sin(t * Math.PI * 0.5) * this.birdSize(a) * 0.14;
           a.y = pos.y;
@@ -600,17 +745,59 @@
           }
           break;
         }
+        case 'arrive':
+        case 'depart': {
+          a.moveT += dt / a.moveDur;
+          const t = Math.min(1, a.moveT);
+          const ease = t * t * (3 - 2 * t);
+          a.x = a.from.x + (a.to.x - a.from.x) * ease;
+          a.y = a.from.y + (a.to.y - a.from.y) * ease - Math.sin(t * Math.PI) * this.h * 0.06;
+          a.wing = 0.6 + Math.sin(a.phase * 30 * Math.max(0.5, Math.min(1.8, a.sp.tempo || 1))) * 0.4;
+          a.facing = a.to.x >= a.from.x ? 1 : -1;
+          if (t >= 1) {
+            if (a.state === 'depart') {
+              this.agents = this.agents.filter(o => o !== a);
+            } else {
+              a.state = 'idle'; a.stateT = 0.6; a.wing = 0;
+              const p = this.perchPos(a.perch); a.x = p.x; a.y = p.y;
+              this.makeSing(a, true);
+            }
+          }
+          break;
+        }
+        case 'nestDeposit': {
+          a.x = pos.x; a.y = pos.y;
+          a.headDown = Math.min(1, (a.headDown || 0) + dt * 3) * (a.stateT < 0.5 ? Math.max(0, a.stateT / 0.5) : 1);
+          if (a.stateT <= 0) {
+            this.nest.stage = Math.min(4, this.nest.stage + 1);
+            a.headDown = 0;
+            a.from = { x: a.x, y: a.y };
+            a.to = this.perchPos(a.homePerch);
+            a.toPerch = a.homePerch;
+            a.moveT = 0; a.moveDur = 1.2;
+            a.state = 'flutter';
+            a.afterFlutter = 'nestDone';
+            if (this.nest.stage >= 3 && this.opts.onNestEggs) this.opts.onNestEggs();
+          }
+          break;
+        }
         case 'flutter': {
           a.moveT += dt / a.moveDur;
           const t = Math.min(1, a.moveT);
           const ease = t * t * (3 - 2 * t);
           a.x = a.from.x + (a.to.x - a.from.x) * ease;
           a.y = a.from.y + (a.to.y - a.from.y) * ease - Math.sin(t * Math.PI) * this.h * 0.13;
-          a.wing = 0.55 + Math.sin(a.phase * 34) * 0.45;
+          a.wing = 0.55 + Math.sin(a.phase * 34 * Math.max(0.5, Math.min(1.8, a.sp.tempo || 1))) * 0.45;
           a.facing = a.to.x >= a.from.x ? 1 : -1;
           if (t >= 1) {
-            a.perch = a.toPerch; a.state = 'idle'; a.stateT = 1 + Math.random() * 2.5; a.wing = 0;
+            a.perch = a.toPerch; a.wing = 0;
             const p = this.perchPos(a.perch); a.x = p.x; a.y = p.y;
+            if (a.afterFlutter === 'nestDeposit') {
+              a.state = 'nestDeposit'; a.stateT = 1.8; a.afterFlutter = null;
+            } else {
+              if (a.afterFlutter === 'nestDone') { a.nesting = false; a.afterFlutter = null; }
+              a.state = 'idle'; a.stateT = 1 + Math.random() * 2.5;
+            }
           }
           break;
         }
@@ -626,8 +813,63 @@
       a.to = this.perchPos(target);
       a.toPerch = target;
       a.moveT = 0;
-      a.moveDur = 0.9 + Math.random() * 0.7;
+      a.moveDur = (0.9 + Math.random() * 0.7) / Math.pow(Math.max(0.45, Math.min(1.9, a.sp.tempo || 1)), 0.7);
       a.state = 'flutter';
+    }
+
+    updateVisitor(dt) {
+      const visitor = this.agents.find(a => a.visitor);
+      if (visitor) {
+        visitor.stayT -= dt;
+        if (visitor.stayT <= 0 && visitor.state === 'idle') {
+          visitor.state = 'depart';
+          visitor.from = { x: visitor.x, y: visitor.y };
+          visitor.to = { x: visitor.facing > 0 ? this.w + 160 : -160, y: this.h * 0.14 };
+          visitor.moveT = 0; visitor.moveDur = 2.4 / Math.pow(Math.max(0.45, Math.min(1.9, visitor.sp.tempo || 1)), 0.6);
+          if (this.opts.onVisitorLeave) this.opts.onVisitorLeave(visitor.sp);
+        }
+        return;
+      }
+      this.visitorTimer -= dt;
+      if (this.visitorTimer > 0 || !this.opts.onVisitorRequest) return;
+      this.visitorTimer = 70 + Math.random() * 70;
+      const sp = this.opts.onVisitorRequest();
+      if (!sp) return;
+      const art = HABITAT_ART[this.habitat];
+      const occupied = new Set(this.agents.map(a => a.perch));
+      const free = art.perches.map((_, i) => i).filter(i => !occupied.has(i));
+      if (!free.length) return;
+      const perch = free[Math.floor(Math.random() * free.length)];
+      const fromLeft = Math.random() < 0.5;
+      const agent = {
+        sp, mate: false, visitor: true, perch, stayT: (sp.sizeCm >= 70 ? 70 : 45) + Math.random() * 35,
+        x: fromLeft ? -120 : this.w + 120, y: this.h * 0.16,
+        facing: fromLeft ? 1 : -1, state: 'arrive', stateT: 0, phase: Math.random() * 9,
+        headTilt: 0, headTarget: 0, tailBob: 0, sing: 0, wing: 0, hopY: 0,
+        from: { x: fromLeft ? -120 : this.w + 120, y: this.h * 0.16 },
+        to: this.perchPos(perch), moveT: 0, moveDur: 2.6 / Math.pow(Math.max(0.45, Math.min(1.9, sp.tempo || 1)), 0.6),
+        blinkT: 2, blink: 0, crest: 1, scaleJitter: 1.0,
+      };
+      this.agents.push(agent);
+      if (this.opts.onVisitor) this.opts.onVisitor(sp);
+    }
+    updateNest(dt) {
+      if (this.nest.perch == null || this.reducedMotion) return;
+      if (this.agents.some(a => a.nesting)) return;
+      this.nest.timer -= dt;
+      if (this.nest.timer > 0) return;
+      this.nest.timer = 16 + Math.random() * 16;
+      const builders = this.agents.filter(a => a.state === 'idle' && !a.visitor && a.sp.sizeCm < 70);
+      if (!builders.length) return;
+      const a = builders[Math.floor(Math.random() * builders.length)];
+      a.nesting = true;
+      a.homePerch = a.perch;
+      a.from = { x: a.x, y: a.y };
+      a.to = this.perchPos(this.nest.perch);
+      a.toPerch = this.nest.perch;
+      a.moveT = 0; a.moveDur = 1.3;
+      a.state = 'flutter';
+      a.afterFlutter = 'nestDeposit';
     }
 
     pick(x, y) {
@@ -636,7 +878,7 @@
         const size = this.birdSize(a);
         const cx = a.x + a.facing * size * 0.08, cy = a.y - size * 0.52;
         const d = Math.hypot(x - cx, y - cy);
-        if (d < size * 0.62 && d < bestD) { best = a; bestD = d; }
+        if (d < Math.max(28, size * 0.62) && d < bestD) { best = a; bestD = d; }
       }
       return best;
     }
@@ -661,12 +903,22 @@
 
     update(dt) {
       for (const a of this.agents) this.updateAgent(a, dt);
+      // duet answers
+      for (const p of this.pendingAnswers) {
+        p.t -= dt;
+        if (p.t <= 0 && p.agent.state !== 'flutter') this.makeSing(p.agent, p.audible, { answer: true });
+      }
+      this.pendingAnswers = this.pendingAnswers.filter(p => p.t > 0);
+      this.updateVisitor(dt);
+      this.updateNest(dt);
       // particles
       for (const p of this.particles) {
         p.ph += dt * (p.kind === 'fireflies' ? 1.6 : 0.7);
         p.x += (p.vx + Math.sin(p.ph) * 0.004) * dt * 8;
         p.y += (p.vy + Math.cos(p.ph * 0.8) * 0.003) * dt * 8;
-        if (p.kind === 'petals') { p.y += dt * 0.016; p.x += Math.sin(p.ph * 2) * dt * 0.01; }
+        if (p.kind === 'petals' || p.kind === 'blossom') { p.y += dt * 0.016; p.x += Math.sin(p.ph * 2) * dt * 0.01; }
+        if (p.kind === 'leaves') { p.y += dt * 0.030; p.x += Math.sin(p.ph * 2.6) * dt * 0.022; }
+        if (p.kind === 'snow') { p.y += dt * 0.026; p.x += Math.sin(p.ph * 1.6) * dt * 0.008; }
         if (p.kind === 'mist') { p.x += dt * 0.008; }
         if (p.x < -0.05) p.x = 1.05; if (p.x > 1.05) p.x = -0.05;
         if (p.y < -0.05) p.y = 1.02; if (p.y > 1.05) p.y = -0.02;
@@ -745,9 +997,29 @@
         }
       }
 
+      // nest (behind its builder)
+      this.drawNest(ctx);
+      // reflections in water habitats
+      if (art.water) {
+        const sortedR = this.agents.slice().sort((a, b) => b.y - a.y);
+        for (const a of sortedR) this.drawReflection(ctx, a);
+      }
       // birds, back perches first
       const sorted = this.agents.slice().sort((a, b) => a.y - b.y);
       for (const a of sorted) this.drawAgent(ctx, a);
+      // visitor sparkles
+      const visitor = this.agents.find(a => a.visitor);
+      if (visitor && visitor.state !== 'depart') {
+        const size = this.birdSize(visitor);
+        ctx.fillStyle = 'rgba(255,226,150,0.9)';
+        for (let i = 0; i < 7; i++) {
+          const ang = this.elapsed * 1.7 + i * 0.9;
+          const sx = visitor.x + Math.cos(ang) * size * 0.62;
+          const sy = visitor.y - size * 0.55 + Math.sin(ang * 1.3) * size * 0.42;
+          const r = 1.6 + Math.sin(this.elapsed * 4 + i * 2) * 1.1;
+          ctx.beginPath(); ctx.arc(sx, sy, Math.max(0.6, r), 0, Math.PI * 2); ctx.fill();
+        }
+      }
 
       // song notes
       ctx.textAlign = 'center';
@@ -772,7 +1044,16 @@
           g.addColorStop(1, 'rgba(255,240,170,0)');
           ctx.fillStyle = g;
           ctx.beginPath(); ctx.arc(x, y, p.r * 6, 0, Math.PI * 2); ctx.fill();
-        } else if (p.kind === 'petals') {
+        } else if (p.kind === 'snow') {
+          ctx.fillStyle = `rgba(255,255,255,${0.55 + 0.4 * Math.abs(Math.sin(p.ph))})`;
+          ctx.beginPath(); ctx.arc(x, y, p.r * 1.25, 0, Math.PI * 2); ctx.fill();
+        } else if (p.kind === 'leaves') {
+          ctx.fillStyle = ['rgba(216,120,50,0.9)', 'rgba(196,84,44,0.9)', 'rgba(232,168,60,0.9)'][Math.floor(p.ph * 10) % 3];
+          ctx.save();
+          ctx.translate(x, y); ctx.rotate(p.ph * 2.2);
+          ctx.beginPath(); ctx.ellipse(0, 0, p.r * 2.1, p.r * 1.1, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        } else if (p.kind === 'petals' || p.kind === 'blossom') {
           ctx.fillStyle = 'rgba(255,240,245,0.85)';
           ctx.save();
           ctx.translate(x, y); ctx.rotate(p.ph * 1.7);
@@ -787,8 +1068,17 @@
         }
       }
 
-      // foreground + time tint
+      // foreground + season grade + time tint
       ctx.drawImage(this.fg, 0, 0, W, H);
+      ctx.fillStyle = SEASON_GRADE[this.season] || 'rgba(0,0,0,0)';
+      ctx.fillRect(0, 0, W, H);
+      if (this.season === 'winter') {
+        const wg = ctx.createLinearGradient(0, H * 0.62, 0, H);
+        wg.addColorStop(0, 'rgba(240,248,255,0)');
+        wg.addColorStop(1, 'rgba(240,248,255,0.38)');
+        ctx.fillStyle = wg;
+        ctx.fillRect(0, H * 0.62, W, H * 0.38);
+      }
       const tint = TIME_TINTS[this.timeOfDay];
       if (tint && this.timeOfDay !== 'day') {
         ctx.fillStyle = tint;
@@ -836,8 +1126,8 @@
       ctx.scale(a.facing, 1);
       const breathe = Math.sin(a.phase * 2.6) * 0.008;
       ctx.scale(1 + breathe, 1 - breathe);
-      IB.drawBird(ctx, a.sp, size, {
-        tilt: a.state === 'sing' ? -0.10 : Math.sin(a.phase * 1.7) * 0.03,
+      const pose = {
+        tilt: a.state === 'sing' ? -0.06 : Math.sin(a.phase * 1.7) * 0.025,
         headTilt: a.headTilt,
         headDown: a.headDown || 0,
         wing: a.wing,
@@ -847,7 +1137,62 @@
         blink: a.blink,
         hopY: a.hopY || 0,
         phase: a.phase,
-      });
+        flight: a.state === 'flutter' || a.state === 'arrive' || a.state === 'depart',
+      };
+      if (IB.sprite) IB.sprite.drawSpriteBird(ctx, a.sp, size, pose, { mate: a.mate });
+      else IB.drawBird(ctx, a.sp, size, pose);
+      // carrying nesting material
+      if (a.nesting && a.state !== 'nestDeposit') {
+        ctx.strokeStyle = '#6b543d';
+        ctx.lineWidth = Math.max(1.6, size * 0.016);
+        ctx.lineCap = 'round';
+        const bx = size * 0.52, by = -size * 1.02;
+        ctx.beginPath();
+        ctx.moveTo(bx - size * 0.16, by + size * 0.05);
+        ctx.quadraticCurveTo(bx, by - size * 0.03, bx + size * 0.20, by + size * 0.02);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(90,130,80,0.9)';
+        ctx.beginPath();
+        ctx.moveTo(bx + size * 0.08, by);
+        ctx.quadraticCurveTo(bx + size * 0.16, by - size * 0.09, bx + size * 0.24, by - size * 0.08);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    drawReflection(ctx, a) {
+      if (a.state === 'flutter' || a.state === 'arrive' || a.state === 'depart') return;
+      const size = this.birdSize(a);
+      const waterY = this.h * (this.habitat === 'marsh' ? 0.72 : 0.68);
+      if (a.y < waterY - size * 0.4) return;
+      ctx.save();
+      ctx.globalAlpha = 0.16;
+      ctx.translate(a.x, waterY + (waterY - a.y) * 0.55 + size * 0.9);
+      ctx.scale(a.facing, -0.72);
+      const wobble = Math.sin(this.elapsed * 2.1 + a.phase) * 2.2;
+      ctx.translate(wobble, 0);
+      if (IB.sprite) IB.sprite.drawSpriteBird(ctx, a.sp, size, { phase: a.phase }, { mate: a.mate });
+      ctx.restore();
+    }
+    drawNest(ctx) {
+      if (this.nest.perch == null || this.nest.stage <= 0) return;
+      const pos = this.perchPos(this.nest.perch);
+      const size = Math.min(this.w, this.h) * 0.115 * (0.55 + this.nest.stage * 0.16);
+      const img = IB.sprite && IB.sprite.nestImage();
+      ctx.save();
+      ctx.translate(pos.x, pos.y + size * 0.10);
+      if (img && img.complete && img.naturalWidth) {
+        const w = size * 1.9, h = w * (img.naturalHeight / img.naturalWidth);
+        ctx.globalAlpha = 0.35 + this.nest.stage * 0.16;
+        ctx.drawImage(img, -w / 2, -h * 0.72, w, h);
+      } else {
+        ctx.strokeStyle = '#6b543d';
+        ctx.lineWidth = 3;
+        for (let i = 0; i < 9; i++) {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, size * (0.55 + i * 0.05), size * 0.30, 0, Math.PI * 0.08, Math.PI * 0.92);
+          ctx.stroke();
+        }
+      }
       ctx.restore();
     }
   }

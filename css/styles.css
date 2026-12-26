@@ -293,3 +293,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: 0.01ms !important; }
 }
+
+.journal-head-actions { display: flex; align-items: center; gap: 10px; }
+#btn-record[disabled] { opacity: 0.6; cursor: wait; }

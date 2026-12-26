@@ -216,6 +216,19 @@
     { plan: 'swallow', w: 8, bw: 1.12, bh: 0.68, head: 0.3, leg: 0.22, tail: 1.15, neck: 0.06 },
     { plan: 'owl', w: 6, bw: 0.9, bh: 1.05, head: 0.46, leg: 0.3, tail: 0.45, neck: 0.0 },
     { plan: 'kingfisher', w: 9, bw: 1.0, bh: 0.88, head: 0.42, leg: 0.24, tail: 0.5, neck: 0.04 },
+    // dramatic forms, reached through the morphology overlay below
+    { plan: 'emberwing', w: 0, bw: 1.05, bh: 0.95, head: 0.30, leg: 0.38, tail: 2.3, neck: 0.34 },
+    { plan: 'mite', w: 0, bw: 0.88, bh: 0.92, head: 0.48, leg: 0.30, tail: 0.95, neck: 0.02 },
+    { plan: 'crane', w: 0, bw: 1.0, bh: 0.80, head: 0.26, leg: 0.95, tail: 0.5, neck: 0.55 },
+    { plan: 'hornbill', w: 0, bw: 1.02, bh: 0.95, head: 0.50, leg: 0.34, tail: 1.25, neck: 0.10 },
+  ];
+  const PLAN_BY_NAME = Object.fromEntries(BODY_PLANS.map(p => [p.plan, p]));
+  // ember/gold palettes for the great plume-birds
+  const EMBER_PALETTES = [
+    { name: 'ember', back: '#b84a26', belly: '#f2c063', wing: '#8c2f1d', accent: '#ffd98a', cap: '#d96f2e', beak: '#5a3a26', leg: '#8a5a3a' },
+    { name: 'solar', back: '#d98a2e', belly: '#f7e3ae', wing: '#b85f26', accent: '#fff3d0', cap: '#e8a83c', beak: '#6b4a2e', leg: '#96703f' },
+    { name: 'cinder', back: '#5a3a34', belly: '#e8a05a', wing: '#3d2a2e', accent: '#ffb84d', cap: '#7d4030', beak: '#2e2226', leg: '#6b4a3a' },
+    { name: 'dawnfire', back: '#c94a4a', belly: '#f7d9a8', wing: '#9c3550', accent: '#ffe9b8', cap: '#e07b4a', beak: '#5a3a30', leg: '#8a5f4a' },
   ];
   const BEAKS = ['seed', 'probe', 'hooked', 'flat', 'crossed', 'dagger', 'chisel', 'spoon'];
   const PATTERNS = ['plain', 'wingbars', 'spots', 'barred', 'streaked', 'scalloped', 'iridescent'];
@@ -305,9 +318,132 @@
       behaviour: rng.pick(BEHAVIOURS),
       seed: code,
     };
+    applyMorphology(sp, code);
     sp.fieldMarks = fieldMarks(sp, rng);
     sp.notes = composeNotes(sp, rng);
     return sp;
+  }
+
+  /* ---------- morphology: size & shape variety ----------
+     A separate seeded stream, so a species keeps its name, palette and song
+     pattern; what changes is how big and how dramatically proportioned it is.
+     Rarity correlates with drama: mythic birds are colossal plume-birds or
+     jewel-tiny mites; commons stay believable. */
+  function applyMorphology(sp, code) {
+    const m = new RNG('morph:v2:' + code);
+    const roll = m.f();
+    let plan = sp.plan;
+    if (sp.rarity === 'mythic') {
+      if (roll < 0.62) plan = 'emberwing';
+      else if (roll < 0.80) plan = 'mite';
+    } else if (sp.rarity === 'rare') {
+      if (roll < 0.16) plan = 'emberwing';
+      else if (roll < 0.32) plan = 'mite';
+      else if (roll < 0.40) plan = 'crane';
+      else if (roll < 0.48) plan = 'hornbill';
+    } else if (sp.rarity === 'uncommon') {
+      if (roll < 0.06) plan = 'mite';
+      else if (roll < 0.11) plan = 'crane';
+      else if (roll < 0.16) plan = 'hornbill';
+    } else {
+      if (roll < 0.03) plan = 'mite';
+      else if (roll < 0.045) plan = 'crane';
+      else if (roll < 0.06) plan = 'hornbill';
+    }
+    if (plan !== sp.plan) {
+      const typeByPlan = { emberwing: 'Emberwing', mite: 'Mite-warbler', crane: 'Crane', hornbill: 'Hornbill' };
+      if (sp.commonName.endsWith(sp.typeName)) {
+        sp.commonName = sp.commonName.slice(0, -sp.typeName.length) + typeByPlan[plan];
+      }
+      sp.typeName = typeByPlan[plan];
+      sp.plan = plan;
+      sp.dims = PLAN_BY_NAME[plan];
+      if (plan === 'emberwing') {
+        const base = m.pick(EMBER_PALETTES);
+        const pal = {};
+        for (const k of ['back', 'belly', 'wing', 'accent', 'cap', 'beak', 'leg']) {
+          pal[k] = shift(base[k], m.range(-8, 8), m.range(-4, 6), m.range(-3, 3));
+        }
+        pal.name = base.name;
+        sp.palette = pal;
+        sp.pattern = m.chance(0.45) ? 'iridescent' : (sp.pattern === 'wingbars' ? 'plain' : sp.pattern);
+        if (!sp.markings.includes('crest')) sp.markings.push('crest');
+      }
+      if (plan === 'mite' && m.chance(0.35)) {
+        // the occasional evocative absurdity, false-tongue energy
+        const epithets = ['False-tongue', 'Thimble', 'Pea-sized', 'Button', 'Dewdrop', 'Crumbsnatcher', 'Pocket', 'Half-ounce'];
+        sp.commonName = sp.commonName.replace(/^\S+(?:-\S+)?/, m.pick(epithets));
+      }
+    }
+
+    // --- length (cm), by plan and rarity ---
+    const ranges = {
+      mite: [4.5, 8.5], emberwing: sp.rarity === 'mythic' ? [105, 165] : [78, 115],
+      crane: [82, 125], hornbill: [55, 95], wader: [34, 78], raptor: [32, 72],
+      owl: [14, 38], kingfisher: [16, 34], swallow: [12, 24], longtail: [16, 38],
+      songbird: [10, 28], floof: [7.5, 16],
+    };
+    const [lo, hi] = ranges[plan] || [10, 26];
+    let size = m.range(lo, hi);
+    if (plan !== 'emberwing' && plan !== 'mite' && plan !== 'crane' && plan !== 'hornbill') {
+      if (sp.rarity === 'mythic') size *= m.range(1.5, 2.2);
+      else if (sp.rarity === 'rare') size *= m.range(1.12, 1.5);
+      else if (sp.rarity === 'uncommon') size *= m.range(0.9, 1.2);
+      else size *= m.range(0.85, 1.08);
+      const variant = m.f();
+      if (variant < 0.04) size *= 0.55;        // dwarf variant
+      else if (variant > 0.97) size *= 1.7;     // giant variant
+    }
+    sp.sizeCm = Math.round(Math.min(175, size) * 2) / 2;
+
+    // --- proportions ---
+    const drama = { common: 0.35, uncommon: 0.55, rare: 0.8, mythic: 1 }[sp.rarity];
+    const spread = (base, amt) => base + (m.f() * 2 - 1) * amt * (0.45 + drama);
+    const morph = {
+      headScale: plan === 'mite' ? m.range(1.2, 1.45)
+        : plan === 'emberwing' || plan === 'crane' ? m.range(0.82, 0.96)
+        : plan === 'hornbill' ? m.range(1.02, 1.18)
+        : Math.max(0.8, Math.min(1.32, spread(1, 0.16))),
+      tailScale: plan === 'emberwing' ? m.range(1.1, 1.55)
+        : plan === 'longtail' ? m.range(1.05, 1.6)
+        : plan === 'swallow' || plan === 'hornbill' ? m.range(0.95, 1.45)
+        : plan === 'mite' ? m.range(0.9, 1.5)
+        : plan === 'owl' || plan === 'floof' ? m.range(0.65, 1.05)
+        : Math.max(0.6, Math.min(1.9, spread(1, 0.34))),
+      tailWidth: m.range(0.72, 1.3),
+      bodyScaleX: plan === 'mite' || plan === 'floof' ? m.range(0.94, 1.08) : Math.max(0.86, Math.min(1.16, spread(1, 0.1))),
+      bodyScaleY: plan === 'mite' || plan === 'floof' ? m.range(0.95, 1.1) : Math.max(0.88, Math.min(1.14, spread(1, 0.09))),
+      neckScale: plan === 'crane' || plan === 'emberwing' || plan === 'wader' ? m.range(1.05, 1.32) : Math.max(0.9, Math.min(1.16, spread(1, 0.1))),
+      beakScale: plan === 'hornbill' ? m.range(1.0, 1.28)
+        : plan === 'kingfisher' || plan === 'wader' || plan === 'crane' ? m.range(1.0, 1.22)
+        : Math.max(0.82, Math.min(1.26, spread(1, 0.16))),
+      legScale: plan === 'crane' || plan === 'wader' ? m.range(1.05, 1.3) : Math.max(0.84, Math.min(1.18, spread(1, 0.12))),
+      crestScale: sp.rarity === 'mythic' ? m.range(1.3, 2.3) : sp.rarity === 'rare' ? m.range(0.9, 1.7) : m.range(0.7, 1.25),
+      wingScale: plan === 'emberwing' || plan === 'raptor' || plan === 'crane' ? m.range(1.05, 1.3)
+        : plan === 'swallow' ? m.range(1.0, 1.25) : Math.max(0.85, Math.min(1.22, spread(1, 0.13))),
+    };
+    if ((sp.rarity === 'rare' || sp.rarity === 'mythic') && sp.crestSize === 0 && m.chance(0.55)) {
+      sp.crestSize = m.range(0.45, 0.95);
+      if (!sp.markings.includes('crest')) sp.markings.push('crest');
+    }
+    if (plan === 'emberwing' || plan === 'crane') sp.crestSize = Math.max(sp.crestSize, 0.65);
+    sp.morph = morph;
+
+    const wingFactor = { emberwing: 2.15, crane: 1.9, raptor: 2.0, swallow: 1.85, wader: 1.7,
+      hornbill: 1.55, songbird: 1.55, longtail: 1.35, kingfisher: 1.45, owl: 1.6, floof: 1.35, mite: 1.5 }[plan] || 1.55;
+    sp.wingspanCm = Math.round(sp.sizeCm * wingFactor * morph.wingScale);
+    sp.sizeClass = sp.sizeCm < 9 ? 'mite-sized' : sp.sizeCm < 16 ? 'small' : sp.sizeCm < 30 ? 'medium'
+      : sp.sizeCm < 55 ? 'large' : sp.sizeCm < 90 ? 'great' : 'colossal';
+    // movement/song tempo: tiny = quick and high, giant = slow and deep
+    sp.tempo = Math.max(0.42, Math.min(2.1, Math.sqrt(18 / sp.sizeCm)));
+    sp.song.baseFreq = Math.round(Math.max(280, Math.min(7600,
+      sp.song.baseFreq * Math.pow(18 / sp.sizeCm, 0.8))));
+    if (sp.sizeCm >= 90) sp.song.baseFreq = Math.min(sp.song.baseFreq, 560);
+    else if (sp.sizeCm >= 55) sp.song.baseFreq = Math.min(sp.song.baseFreq, 900);
+    if (sp.sizeCm < 9) sp.song.baseFreq = Math.max(sp.song.baseFreq, 5200);
+    sp.song.tempo = Math.max(0.45, Math.min(2.2, sp.song.tempo * Math.pow(18 / sp.sizeCm, 0.35)));
+    if (sp.sizeCm >= 70) sp.song.description = 'a deep, resonant tolling that you feel in your ribs as much as hear';
+    else if (sp.sizeCm < 9) sp.song.description = 'a thread of high, thin notes, almost too fine to hear, delivered at great speed';
   }
 
   function colourWord(css) {
@@ -337,13 +473,19 @@
     if (sp.pattern === 'iridescent') marks.push('feathers that shift colour as the light moves');
     if (sp.tailShape === 'fork') marks.push('a deeply forked tail');
     if (sp.tailShape === 'paddle') marks.push('a tail tipped like a tiny paddle');
+    if (sp.plan === 'emberwing') marks.push('tail plumes longer than its body, trailing like ribbons of ember-light');
+    if (sp.plan === 'mite') marks.push('an oversized head and a needle-fine bill on a body barely two inches long');
+    if (sp.plan === 'crane') marks.push('stilt legs and a neck like a question mark');
+    if (sp.plan === 'hornbill') marks.push('a casqued bill of frankly architectural ambition');
+    if (sp.morph && sp.morph.tailScale > 1.45 && sp.plan !== 'emberwing') marks.push('a tail of unreasonable length');
+    if (sp.morph && sp.morph.crestScale > 1.6 && sp.crestSize > 0) marks.push('a crest like a small banner');
     return marks.slice(0, 4).join('; ') + '.';
   }
 
   function composeNotes(sp, rng) {
     const hab = HABITATS[sp.homeHabitat];
     const openers = [
-      `A ${sp.temperament} little ${sp.typeName.toLowerCase()} of ${hab.label}, where there is ${hab.blurb}.`,
+      `A ${sp.temperament} ${sp.sizeCm >= 70 ? 'great' : sp.sizeCm < 10 ? 'minute' : 'little'} ${sp.typeName.toLowerCase()} of ${hab.label}, where there is ${hab.blurb}.`,
       `Found most reliably in ${hab.label} — ${hab.blurb}. ${sp.temperament[0].toUpperCase() + sp.temperament.slice(1)} by nature.`,
       `The ${sp.commonName.split(' ').pop().toLowerCase()} of ${hab.label}. ${sp.temperament[0].toUpperCase() + sp.temperament.slice(1)}, and aware of it.`,
     ];
@@ -357,7 +499,12 @@
       `Listen for ${sp.song.description}.`,
       `Its voice is ${sp.song.description}.`,
     ];
-    return `${rng.pick(openers)} ${rng.pick(middles)} ${sp.behaviour} ${rng.pick(closers)}`;
+    const scaleLine = sp.sizeCm >= 90
+      ? ` At ${sp.sizeCm} cm with a ${sp.wingspanCm} cm wingspan, it does not so much perch as occupy.`
+      : sp.sizeCm < 9
+        ? ` Barely ${sp.sizeCm} cm long — it weighs less than the seeds it argues about.`
+        : '';
+    return `${rng.pick(openers)} ${rng.pick(middles)} ${sp.behaviour} ${rng.pick(closers)}${scaleLine}`;
   }
 
   IB.generateSpecies = generateSpecies;

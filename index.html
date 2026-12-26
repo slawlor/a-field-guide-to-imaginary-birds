@@ -22,7 +22,17 @@
     <button id="btn-chorus" class="ctl" title="Ask every bird to sing (C)">♪ Dawn chorus</button>
     <button id="btn-journal" class="ctl" title="Open your field journal (J)">✎ Journal <span id="journal-count" class="badge">0</span></button>
     <button id="btn-new" class="ctl" title="Begin a new expedition with new species">↻ New expedition</button>
+    <button id="btn-record" class="ctl" title="Render this habitat's dawn chorus as a WAV file">● Record chorus</button>
     <button id="btn-sound" class="ctl" title="Toggle sound (M)" aria-pressed="true">🔊</button>
+    <label class="ctl ctl-select" title="Season">
+      <span aria-hidden="true">❀</span>
+      <select id="season-select" aria-label="Season">
+        <option value="spring">Spring</option>
+        <option value="summer">Summer</option>
+        <option value="autumn">Autumn</option>
+        <option value="winter">Winter</option>
+      </select>
+    </label>
     <label class="ctl ctl-select" title="Time of day">
       <span aria-hidden="true">☀</span>
       <select id="time-select" aria-label="Time of day">
@@ -47,6 +57,7 @@
       <p class="card-notes" id="card-notes"></p>
       <dl class="card-facts">
         <div><dt>Length</dt><dd id="fact-size">—</dd></div>
+        <div><dt>Wingspan</dt><dd id="fact-wing">—</dd></div>
         <div><dt>Temperament</dt><dd id="fact-temp">—</dd></div>
         <div><dt>Home</dt><dd id="fact-home">—</dd></div>
         <div><dt>Seed</dt><dd id="fact-seed">—</dd></div>
@@ -80,7 +91,10 @@
           <h2 id="journal-title">Field Journal</h2>
           <p id="journal-summary" class="journal-summary"></p>
         </div>
-        <button id="journal-close" aria-label="Close journal">×</button>
+        <div class="journal-head-actions">
+          <button id="btn-pdf" class="action" title="Download a printable field guide of your journal">📖 Print field guide (PDF)</button>
+          <button id="journal-close" aria-label="Close journal">×</button>
+        </div>
       </header>
       <div id="journal-grid"></div>
       <p id="journal-empty">No sketches yet. When a bird charms you, select it and choose <em>“Sketch into journal”</em> — it will live here, song and all.</p>
@@ -92,6 +106,8 @@
 
 <script src="js/core.js"></script>
 <script src="js/birdart.js"></script>
+<script src="js/sprite.js"></script>
+<script src="js/pdf.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/scene.js"></script>
 <script src="js/main.js"></script>

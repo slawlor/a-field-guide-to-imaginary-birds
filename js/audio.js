@@ -14,7 +14,7 @@
       this.habitat = null;
     }
     ensure() {
-      if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return true; }
+      if (this.ctx) { if (this.ctx.state === 'suspended' && !this.ctx.startRendering) this.ctx.resume(); return true; }
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return false;
       this.ctx = new AC();
@@ -134,10 +134,15 @@
       const song = sp.song;
       let t = this.ctx.currentTime + (opts.delay || 0.02);
       const start = t;
-      const gainScale = opts.gain == null ? 1 : opts.gain;
+      let gainScale = opts.gain == null ? 1 : opts.gain;
+      // tiny birds sing thin and quiet; giants toll
+      if (sp.sizeCm < 9) gainScale *= 0.55;
+      else if (sp.sizeCm >= 70) gainScale *= 1.3;
+      else if (sp.sizeCm >= 45) gainScale *= 1.12;
+      const transpose = Math.pow(2, (opts.transpose || 0) / 12);
       for (let r = 0; r < song.repeats; r++) {
         for (const syl of song.syllables) {
-          const freq = song.baseFreq * Math.pow(2, syl.pitch);
+          const freq = song.baseFreq * transpose * Math.pow(2, syl.pitch);
           const dur = syl.dur / song.tempo * (syl.kind === 'trill' ? 2.2 : 1);
           this.syllable(syl.kind, freq, t, dur, syl.slide, gainScale, opts.pan || 0);
           t += dur + syl.gap / song.tempo;
@@ -234,6 +239,76 @@
       };
       this.ambientTimers.push(setTimeout(hoot, 4200));
     }
+    /* Render a dawn chorus to a WAV blob via OfflineAudioContext. */
+    async renderChorusWav(speciesList, seconds) {
+      seconds = seconds || 24;
+      const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!AC) return null;
+      const sampleRate = 44100;
+      const off = new AC(2, sampleRate * seconds, sampleRate);
+      // swap engine buses to the offline graph, sing, swap back
+      const saved = { ctx: this.ctx, master: this.master, songBus: this.songBus, ambBus: this.ambBus, echo: this.echo };
+      this.ctx = off;
+      this.master = off.createGain(); this.master.gain.value = 0.9;
+      this.echo = off.createDelay(1); this.echo.delayTime.value = 0.19;
+      const fb = off.createGain(); fb.gain.value = 0.24;
+      const wet = off.createGain(); wet.gain.value = 0.16;
+      const damp = off.createBiquadFilter(); damp.type = 'lowpass'; damp.frequency.value = 3200;
+      this.echo.connect(damp); damp.connect(fb); fb.connect(this.echo);
+      this.echo.connect(wet); wet.connect(this.master);
+      this.master.connect(off.destination);
+      this.songBus = off.createGain(); this.songBus.connect(this.master); this.songBus.connect(this.echo);
+      this.ambBus = off.createGain(); this.ambBus.gain.value = 0.4; this.ambBus.connect(this.master);
+      // soft dawn air bed
+      const src = off.createBufferSource();
+      src.buffer = this.noiseBuffer(4); src.loop = true;
+      const lp = off.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520;
+      const ag = off.createGain();
+      ag.gain.setValueAtTime(0, 0);
+      ag.gain.linearRampToValueAtTime(0.05, 2);
+      ag.gain.setValueAtTime(0.05, seconds - 2.5);
+      ag.gain.linearRampToValueAtTime(0, seconds - 0.2);
+      src.connect(lp); lp.connect(ag); ag.connect(this.ambBus);
+      src.start(0); src.stop(seconds);
+      // each bird sings in staggered call-and-response, twice through
+      const rng = new IB.RNG('chorus:' + speciesList.map(sp => sp.code).join(','));
+      speciesList.forEach((sp, i) => {
+        const pan = speciesList.length > 1 ? (i / (speciesList.length - 1)) * 1.3 - 0.65 : 0;
+        let t = 0.8 + i * rng.range(0.5, 1.1);
+        while (t < seconds - 3.5) {
+          const dur = this.sing(sp, { delay: t, gain: 0.8, pan, transpose: i % 3 === 2 ? 5 : 0 });
+          t += Math.max(2.6, dur) + rng.range(1.2, 3.4);
+        }
+      });
+      const buffer = await off.startRendering();
+      Object.assign(this, saved);
+      return encodeWav(buffer);
+    }
+  }
+
+  function encodeWav(buffer) {
+    const channels = Math.min(2, buffer.numberOfChannels);
+    const frames = buffer.length;
+    const bytes = 44 + frames * channels * 2;
+    const out = new DataView(new ArrayBuffer(bytes));
+    const wstr = (off, str) => { for (let i = 0; i < str.length; i++) out.setUint8(off + i, str.charCodeAt(i)); };
+    wstr(0, 'RIFF'); out.setUint32(4, bytes - 8, true); wstr(8, 'WAVE');
+    wstr(12, 'fmt '); out.setUint32(16, 16, true); out.setUint16(20, 1, true);
+    out.setUint16(22, channels, true); out.setUint32(24, buffer.sampleRate, true);
+    out.setUint32(28, buffer.sampleRate * channels * 2, true);
+    out.setUint16(32, channels * 2, true); out.setUint16(34, 16, true);
+    wstr(36, 'data'); out.setUint32(40, frames * channels * 2, true);
+    const chans = [];
+    for (let c = 0; c < channels; c++) chans.push(buffer.getChannelData(c));
+    let off = 44;
+    for (let i = 0; i < frames; i++) {
+      for (let c = 0; c < channels; c++) {
+        const v = Math.max(-1, Math.min(1, chans[c][i]));
+        out.setInt16(off, v * 32767, true);
+        off += 2;
+      }
+    }
+    return new Blob([out.buffer], { type: 'audio/wav' });
   }
 
   IB.AudioEngine = AudioEngine;
